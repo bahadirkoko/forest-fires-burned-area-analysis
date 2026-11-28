@@ -1,6 +1,18 @@
+# R / RStudio
 .Rproj.user/
 .Rhistory
 .RData
 .Ruserdata
-.DS_Store
+.Rapp.history
+
+# R Markdown / Quarto build leftovers
 *_cache/
+.quarto/
+
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+~$*

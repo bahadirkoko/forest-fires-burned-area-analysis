@@ -1,0 +1,14 @@
+column,source_column,type,description,units,missing_cells
+x,X,numeric,Horizontal map-grid coordinate within Montesinho park; not longitude.,,0
+y,Y,numeric,Vertical map-grid coordinate within Montesinho park; not latitude.,,0
+month,month,category (see description),"Month category, jan through dec; order by calendar rather than alphabetically.",,0
+day,day,category (see description),"Day-of-week category, mon through sun; not day of month.",,0
+ffmc,FFMC,numeric,FFMC index from the Fire Weather Index (FWI) system; preserve the source scale.,,0
+dmc,DMC,numeric,DMC index from the FWI system; preserve the source scale.,,0
+dc,DC,numeric,DC index from the FWI system; preserve the source scale.,,0
+isi,ISI,numeric,ISI index from the FWI system; preserve the source scale.,,0
+temp,temp,numeric,Recorded air temperature in degrees Celsius.,Celsius degrees,0
+rh,RH,numeric,Relative humidity in percent.,%,0
+wind,wind,numeric,Recorded wind speed in km/h.,km/h,0
+rain,rain,numeric,Recorded rain measurement. The UCI variable table labels its units mm/m2; preserve the source scale and label.,mm/m2,0
+area,area,numeric,Recorded burned area in hectares. Zero values are retained and should not automatically be interpreted as observations without a fire.,ha,0

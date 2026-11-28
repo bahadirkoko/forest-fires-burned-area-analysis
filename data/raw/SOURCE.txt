@@ -1,0 +1,21 @@
+SOURCE AND ATTRIBUTION
+Forest Fires — Weather and Burned Area
+
+Repository: https://archive.ics.uci.edu/dataset/162/forest+fires
+Download used: https://archive.ics.uci.edu/static/public/162/data.csv
+Retrieved: 2026-10-28
+Dataset DOI: https://doi.org/10.24432/C5D88D
+Creators listed by UCI: Paulo Cortez, Anbal Morais
+UCI dataset title: Forest Fires
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), as listed on the UCI dataset page.
+License terms: https://creativecommons.org/licenses/by/4.0/
+Credit the original creators and UCI, link the source, and identify your changes. No endorsement is implied.
+
+SELECTED VERSION AND PREPARATION
+All rows and values from the UCI-hosted standardized data.csv; no filtering, imputation, or deduplication.
+Column names were standardized to lowercase with underscores; building-design and property fields were given descriptive names. Exact mappings appear in data_dictionary.csv. Boolean values, where present, are written as TRUE/FALSE for R.
+No analysis results, fitted models, or solutions are supplied. Missing values and repeated records were not removed.
+
+Prepared data.csv SHA-256: a1f0f6c7d3fe5e6c19f42c95176567752ff9825acfe519381fbe4b692e46c6c5
+Selected source bytes SHA-256: 0d6586a1fa52f55bef48578aef14eb97273f1e9330e1a53423df497a77065253
