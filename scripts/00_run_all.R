@@ -1,33 +1,35 @@
-# =============================================================================
+# ---- File info ----
 # 00_run_all.R
 # Project: ANLY 3341 group project - Forest Fires: weather and burned area
-# Purpose: Run the whole analysis from raw data to figures, in order.
-#          Open the .Rproj file, restart R, then run this script (or run
-#          each numbered script by hand in the same order).
+# Goal:    Run the whole analysis, raw data to figures, in order.
+#          Open the .Rproj, restart R (Session > Restart R), run this file.
 # Input:   data/raw/data.csv
-# Output:  data/clean/ff_clean.rds / .csv, figures in output/figures/
-# Author:  Bahadir Kocabas        Date: Nov 2026
-# =============================================================================
+# Output:  data/clean/ff_clean.rds and .csv, figures in output/figures/
 
-# ---- 1. Packages ------------------------------------------------------------
-# Install anything missing (does nothing if you already have them).
-needed <- c("tidyverse", "here", "broom")
+# ---- 1. Packages ----
+# Goal: install anything missing (does nothing if already installed)
+needed <- c("tidyverse", "here", "broom", "quantreg")
 missing_pkgs <- needed[!needed %in% rownames(installed.packages())]
 if (length(missing_pkgs) > 0) install.packages(missing_pkgs)
 
-library(here)   # here() finds the project root from the .Rproj file
-here()          # check: should print the project folder
+library(here)  # finds the project folder from the .Rproj file
 
-# ---- 2. Run the scripts in order ----------------------------------------------
-# Each script runs in its own fresh environment (new.env()), so nothing is
-# secretly carried over from one script to the next. Scripts pass data to each
-# other only through saved files (e.g. data/clean/ff_clean.rds).
+# ---- 2. Check the project is set up ----
+# Goal: stop early with a clear message if R was not opened from the project
+here()  # should print the project folder
+if (!file.exists(here("data", "raw", "data.csv"))) {
+  stop("data/raw/data.csv not found. Open the .Rproj file and try again.")
+}
+
+# ---- 3. Run the scripts in order ----
+# Goal: each script runs in a fresh environment (new.env()), so nothing is
+#       carried over by accident; scripts share data only through saved files
 scripts <- c(
-  "01_load_inspect.R",   # load and inspect the raw data
-  "02_clean.R",          # clean and save data/clean/ff_clean.rds
-  "03_explore.R",        # exploratory plots and tables
-  "04_analysis.R",        # regression models and sensitivity checks
-  "05_extension.R"     # extension beyond class (add when finished)
+  "01_load_inspect.R",  # load and inspect the raw data
+  "02_clean.R",         # clean data, save data/clean/ff_clean.rds
+  "03_explore.R",       # exploratory plots and tables (figures 01-08)
+  "04_analysis.R",      # regression models and sensitivity checks (09-11)
+  "05_extension.R"      # extension: quantile regression (12)
 )
 
 for (s in scripts) {
@@ -37,6 +39,6 @@ for (s in scripts) {
 
 message("\nDone. Figures are in output/figures/.")
 
-# ---- 3. Session info -----------------------------------------------------------
-# Record R and package versions so others can reproduce the results.
+# ---- 4. Session info ----
+# Goal: record R and package versions so others can reproduce the results
 sessionInfo()
